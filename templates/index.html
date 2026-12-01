@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>AI Study Assistant</h1>
+            <p>Your personal learning assistant powered by AI</p>
+        </header>
+
+        <section class="study-card">
+            <h2>What would you like to learn?</h2>
+
+            <label for="studyText">Enter your study text:</label>
+            <textarea id="studyText" placeholder="Write or paste your study text here..."></textarea>
+
+            <h3>Choose an AI function</h3>
+
+            <div class="buttons">
+                <button id="explainBtn" type="button">Explain</button>
+                <button id="summaryBtn" type="button">Summarize</button>
+                <button id="questionsBtn" type="button">Create Questions</button>
+            </div>
+
+            <section class="result-box" aria-live="polite">
+                <h3>AI Response</h3>
+                <p id="result">Your AI response will appear here.</p>
+            </section>
+        </section>
+
+        <footer>
+            <p>AI Study Assistant | APL Project</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

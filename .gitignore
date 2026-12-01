@@ -1,0 +1,22 @@
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Private API keys
+.env
+.env.*
+*.key
+
+# Editor files
+.vscode/
+
+# AWS Python environment
+.venv312/
+
+# AWS Python environment
+.venv312/

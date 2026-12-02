@@ -13,7 +13,7 @@ The website has three main functions:
 
 1. **Explain:** Explains difficult texts in simple English.
 2. **Summarize:** Creates a short summary of a text.
-3. **Create Questions:** Creates study questions and answers to help students practise.
+3. **Create Questions:** Creates study questions and answers based on the user's text. Users can choose 3, 5, 10, 15 or 20 questions.
 
 ## Technologies Used
 

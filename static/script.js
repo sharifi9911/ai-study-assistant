@@ -5,7 +5,7 @@ const result = document.getElementById("result");
 const explainBtn = document.getElementById("explainBtn");
 const summaryBtn = document.getElementById("summaryBtn");
 const questionsBtn = document.getElementById("questionsBtn");
-
+const questionCount = document.getElementById("questionCount");
 const buttons = [explainBtn, summaryBtn, questionsBtn];
 
 async function handleStudyAction(action) {
@@ -31,9 +31,12 @@ async function handleStudyAction(action) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                text: text,
-                action: action
-            })
+    text: text,
+    action: action,
+    question_count: action === "questions"
+        ? Number(questionCount.value)
+        : 5
+})
         });
 
         const data = await response.json();

@@ -41,30 +41,57 @@ def study():
     action = data.get("action")
 
     if not isinstance(text, str) or not text.strip():
-        return jsonify({"error": "Please enter your study text."}), 400
+        return jsonify({
+            "error": "Please enter your study text."
+        }), 400
 
     if len(text) > 3000:
         return jsonify({
             "error": "Text is too long. Maximum 3000 characters."
         }), 400
 
+    # Instructions for Explain and Summarize
     instructions = {
         "explain": "Explain this text in simple English.",
-        "summarize": "Summarize this text in simple English.",
-        "questions": "Create five study questions and answers based on this text."
+        "summarize": "Summarize this text in simple English."
     }
 
-    if action not in instructions:
-        return jsonify({"error": "Invalid AI function."}), 400
+    # Let the user choose the number of questions
+    if action == "questions":
+        question_count = data.get("question_count", 5)
 
-    prompt = instructions[action] + "\n\nStudy text:\n" + text.strip()
+        allowed_counts = (3, 5, 10, 15, 20)
+
+        if type(question_count) is not int or question_count not in allowed_counts:
+            return jsonify({
+                "error": "Choose 3, 5, 10, 15 or 20 questions."
+            }), 400
+
+        instructions["questions"] = (
+            f"Create exactly {question_count} numbered study questions "
+            "and answers based on this text. "
+            "Write in simple English."
+        )
+
+    if action not in instructions:
+        return jsonify({
+            "error": "Invalid AI function."
+        }), 400
+
+    # Create the prompt for Google Gemini
+    prompt = (
+        instructions[action]
+        + "\n\nStudy text:\n"
+        + text.strip()
+    )
 
     try:
+        # Send the request to Google Gemini
         response = client.models.generate_content(
             model=MODEL_NAME,
             contents=prompt,
             config=types.GenerateContentConfig(
-                max_output_tokens=500,
+                max_output_tokens=1500 if action == "questions" else 500,
                 temperature=0.3
             )
         )
@@ -72,9 +99,13 @@ def study():
         answer = response.text
 
         if not answer:
-            return jsonify({"error": "AI returned an empty response."}), 502
+            return jsonify({
+                "error": "AI returned an empty response."
+            }), 502
 
-        return jsonify({"result": answer})
+        return jsonify({
+            "result": answer
+        })
 
     except Exception:
         app.logger.exception("Gemini request failed")
@@ -91,5 +122,8 @@ def rate_limit_exceeded(error):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
-
+    app.run(
+        debug=True,
+        host="127.0.0.1",
+        port=5000
+    )

@@ -101,3 +101,61 @@ The application was tested using Playwright.
 The new AI features were also tested manually.
 Automated API-related tests use simulated AI responses.
 
+
+## Detailed Explanation of New Features
+
+### 1. Language Selection
+
+Users can choose between English, Swedish, Persian
+and Arabic. The selected language is sent from the
+frontend to the Flask backend, which instructs Google
+Gemini AI to generate a response in that language.
+
+This makes the application more accessible to students
+with different language backgrounds.
+
+### 2. Difficulty Level
+
+Users can choose between Easy, Medium and Advanced.
+
+Easy provides simple explanations for beginners.
+Medium provides more detailed explanations.
+Advanced provides deeper and more technical explanations.
+
+The Flask backend adjusts the AI instructions according
+to the selected difficulty level.
+
+### 3. Copy Answer
+
+The Copy Answer feature allows users to copy generated
+AI responses with a single click.
+
+This feature was implemented using JavaScript and the
+Clipboard API. A confirmation message appears after
+the response has been successfully copied.
+
+### 4. Dark Mode and Improved Design
+
+Users can switch between Light Mode and Dark Mode.
+
+The design was improved using CSS, while JavaScript
+and Local Storage are used to remember the selected
+theme after refreshing the website.
+
+### 5. Quality Assurance
+
+Four new automated Playwright test cases were added
+to verify the new features.
+
+All 10 automated tests passed successfully with
+no failed tests. Testing was completed in 7.3 seconds.
+
+### 6. AWS Deployment and Security
+
+Version 2.0 was deployed on the existing AWS EC2 server.
+The application uses Gunicorn and Nginx, HTTPS with
+a Let's Encrypt certificate, and password protection.
+
+A backup of the previous application version was
+created before deployment.
+

@@ -10,6 +10,7 @@
 <body>
     <main class="container">
         <header>
+            <button id="themeBtn" type="button">Dark Mode</button>
             <h1>AI Study Assistant</h1>
             <p>Your personal learning assistant powered by AI</p>
         </header>
@@ -20,8 +21,24 @@
             <label for="studyText">Enter your study text:</label>
             <textarea id="studyText" placeholder="Write or paste your study text here..."></textarea>
 
+            <h3>Choose your study settings</h3>
+
+            <label for="language">Response Language</label>
+            <select id="language">
+                <option value="en">English</option>
+                <option value="sv">Swedish</option>
+                <option value="fa">Persian (Farsi)</option>
+                <option value="ar">Arabic</option>
+            </select>
+
+            <label for="difficulty">Difficulty Level</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="advanced">Advanced</option>
+            </select>
+
             <h3>Choose an AI function</h3>
-<h3>Choose an AI function</h3>
 
 <label for="questionCount">
     How many questions do you want?
@@ -38,7 +55,6 @@
 <p>This option is for Create Questions.</p>
 
 <div class="buttons">
-            <div class="buttons">
                 <button id="explainBtn" type="button">Explain</button>
                 <button id="summaryBtn" type="button">Summarize</button>
                 <button id="questionsBtn" type="button">Create Questions</button>
@@ -47,6 +63,10 @@
             <section class="result-box" aria-live="polite">
                 <h3>AI Response</h3>
                 <p id="result">Your AI response will appear here.</p>
+                  <button id="copyBtn" type="button" disabled>
+                      Copy Answer
+                  </button>
+                  <span id="copyStatus" role="status"></span>
             </section>
         </section>
 

@@ -76,3 +76,28 @@ This project has helped me improve my programming, cloud computing and troublesh
 Rahmatullah Sharifi
 
 APL Project - 2026
+
+## Version 2.0 - Application Improvements
+
+The following features have been added:
+
+- Language selection: English, Swedish, Persian and Arabic.
+- Difficulty levels: Easy, Medium and Advanced.
+- Copy Answer: Copy generated AI responses.
+- Dark Mode: Switch between light and dark themes.
+- Improved design and user experience.
+- Input validation for language and difficulty.
+
+## Quality Assurance - Version 2.0
+
+The application was tested using Playwright.
+
+- Total automated tests: 10
+- Passed: 10
+- Failed: 0
+- Execution time: 7.3 seconds
+- Pass rate: 100%
+
+The new AI features were also tested manually.
+Automated API-related tests use simulated AI responses.
+

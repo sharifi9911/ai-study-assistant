@@ -108,3 +108,72 @@ footer {
         width: 100%;
     }
 }
+
+
+/* AI Study Assistant 2.0 */
+
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #233044;
+    font-size: 15px;
+}
+
+#themeBtn {
+    background: #334155;
+    margin-bottom: 10px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#copyStatus {
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+    color-scheme: dark;
+}
+
+body.dark-mode .study-card {
+    background: #1e293b;
+}
+
+body.dark-mode header h1 {
+    color: #60a5fa;
+}
+
+body.dark-mode header p,
+body.dark-mode footer {
+    color: #94a3b8;
+}
+
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode .result-box {
+    background: #172554;
+    border-color: #3b82f6;
+}
+
+body.dark-mode #themeBtn {
+    background: #475569;
+}

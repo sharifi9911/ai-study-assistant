@@ -50,10 +50,32 @@ def study():
             "error": "Text is too long. Maximum 3000 characters."
         }), 400
 
+    languages = {
+        "en": "English",
+        "sv": "Swedish",
+        "fa": "Persian (Farsi)",
+        "ar": "Arabic"
+    }
+
+    levels = {
+        "easy": "Use simple words suitable for beginners.",
+        "medium": "Use an intermediate level with clear details.",
+        "advanced": "Use advanced concepts and detailed explanations."
+    }
+
+    language = data.get("language", "en")
+    difficulty = data.get("difficulty", "easy")
+
+    if not isinstance(language, str) or language not in languages:
+        return jsonify({"error": "Invalid language."}), 400
+
+    if not isinstance(difficulty, str) or difficulty not in levels:
+        return jsonify({"error": "Invalid difficulty."}), 400
+
     # Instructions for Explain and Summarize
     instructions = {
-        "explain": "Explain this text in simple English.",
-        "summarize": "Summarize this text in simple English."
+        "explain": "Explain this text.",
+        "summarize": "Summarize this text."
     }
 
     # Let the user choose the number of questions
@@ -70,7 +92,7 @@ def study():
         instructions["questions"] = (
             f"Create exactly {question_count} numbered study questions "
             "and answers based on this text. "
-            "Write in simple English."
+            "Include clear answers."
         )
 
     if action not in instructions:
@@ -81,6 +103,8 @@ def study():
     # Create the prompt for Google Gemini
     prompt = (
         instructions[action]
+        + f" Respond in {languages[language]}. "
+        + levels[difficulty]
         + "\n\nStudy text:\n"
         + text.strip()
     )

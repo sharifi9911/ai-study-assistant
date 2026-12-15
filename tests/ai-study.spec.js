@@ -55,3 +55,79 @@ test("6. The question selector has five options", async ({ page }) => {
     await expect(options).toHaveCount(5);
     await expect(page.locator("#questionCount")).toHaveValue("5");
 });
+
+test("7. User can select language", async ({ page }) => {
+    await page.goto("http://127.0.0.1:5000");
+
+    await page.locator("#language").selectOption("sv");
+
+    await expect(page.locator("#language")).toHaveValue("sv");
+});
+
+test("8. Language and difficulty are sent to the API", async ({ page }) => {
+    await page.route("**/api/study", async route => {
+        await route.fulfill({
+            json: { result: "Test response" }
+        });
+    });
+
+    await page.goto("http://127.0.0.1:5000");
+    await page.locator("#studyText").fill("Cloud computing");
+    await page.locator("#language").selectOption("sv");
+    await page.locator("#difficulty").selectOption("advanced");
+
+    const [request] = await Promise.all([
+        page.waitForRequest("**/api/study"),
+        page.locator("#explainBtn").click()
+    ]);
+
+    expect(request.postDataJSON()).toMatchObject({
+        language: "sv",
+        difficulty: "advanced"
+    });
+
+    await expect(page.locator("#result")).toHaveText("Test response");
+});
+
+test("9. User can copy an AI answer", async ({ page, context }) => {
+    await context.grantPermissions([
+        "clipboard-read", "clipboard-write"
+    ]);
+
+    await page.route("**/api/study", async route => {
+        await route.fulfill({
+            json: { result: "This is a test answer." }
+        });
+    });
+
+    await page.goto("http://127.0.0.1:5000");
+    await expect(page.locator("#copyBtn")).toBeDisabled();
+
+    await page.locator("#studyText").fill("Cloud computing");
+    await page.locator("#explainBtn").click();
+
+    await expect(page.locator("#copyBtn")).toBeEnabled();
+    await page.locator("#copyBtn").click();
+
+    await expect(page.locator("#copyStatus")).toHaveText("Copied!");
+
+    const copied = await page.evaluate(
+        () => navigator.clipboard.readText()
+    );
+
+    expect(copied).toBe("This is a test answer.");
+});
+
+test("10. Dark Mode works and is saved", async ({ page }) => {
+    await page.goto("http://127.0.0.1:5000");
+
+    await page.locator("#themeBtn").click();
+    await expect(page.locator("body")).toHaveClass(/dark-mode/);
+
+    await page.reload();
+    await expect(page.locator("body")).toHaveClass(/dark-mode/);
+
+    await page.locator("#themeBtn").click();
+    await expect(page.locator("body")).not.toHaveClass(/dark-mode/);
+});
+

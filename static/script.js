@@ -8,7 +8,21 @@ const questionsBtn = document.getElementById("questionsBtn");
 const questionCount = document.getElementById("questionCount");
 const buttons = [explainBtn, summaryBtn, questionsBtn];
 
+const copyBtn = document.getElementById("copyBtn");
+const copyStatus = document.getElementById("copyStatus");
+
+copyBtn.addEventListener("click", async function () {
+    try {
+        await navigator.clipboard.writeText(result.textContent);
+        copyStatus.textContent = "Copied!";
+    } catch (error) {
+        copyStatus.textContent = "Unable to copy the answer.";
+    }
+});
+
 async function handleStudyAction(action) {
+    copyBtn.disabled = true;
+    copyStatus.textContent = "";
     const text = studyText.value.trim();
 
     if (text === "") {
@@ -33,6 +47,8 @@ async function handleStudyAction(action) {
             body: JSON.stringify({
     text: text,
     action: action,
+    language: document.getElementById("language").value,
+    difficulty: document.getElementById("difficulty").value,
     question_count: action === "questions"
         ? Number(questionCount.value)
         : 5
@@ -47,6 +63,7 @@ async function handleStudyAction(action) {
         }
 
         result.textContent = data.result;
+        copyBtn.disabled = false;
 
     } catch (error) {
         result.textContent =
@@ -68,3 +85,19 @@ questionsBtn.addEventListener("click", function () {
     handleStudyAction("questions");
 });
 
+
+
+const themeBtn = document.getElementById("themeBtn");
+
+function setTheme(dark) {
+    document.body.classList.toggle("dark-mode", dark);
+    themeBtn.textContent = dark ? "Light Mode" : "Dark Mode";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    localStorage.setItem("studyTheme", dark ? "dark" : "light");
+}
+
+setTheme(localStorage.getItem("studyTheme") === "dark");
+
+themeBtn.addEventListener("click", function () {
+    setTheme(!document.body.classList.contains("dark-mode"));
+});
